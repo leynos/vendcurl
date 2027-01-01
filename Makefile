@@ -32,5 +32,7 @@ interrogate: ## Enforce complete Python docstring coverage
 lint: ## Run the docstring-coverage gate
 	$(MAKE) interrogate
 
+# `run` is offline only, so `prepare` fills a cold cache first.
 test: ## Run the unit tests
+	$(UV_GATE) prepare --group dev
 	$(UV_GATE) run --group dev -- pytest -n $(PYTEST_XDIST_WORKERS)
