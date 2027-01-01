@@ -1,4 +1,4 @@
-.PHONY: help lint interrogate
+.PHONY: help lint interrogate test
 
 # Every uv call goes through the vendored helper, which cleans the environment,
 # uses the global uv cache, runs offline first and goes online at most once. See
@@ -18,6 +18,8 @@ INTERROGATE_VERSION ?= 1.7.0
 INTERROGATE_TARGETS ?= scripts src tests
 INTERROGATE = $(UV_GATE) tool --from 'interrogate==$(INTERROGATE_VERSION)' -- interrogate --fail-under 100
 
+PYTEST_XDIST_WORKERS ?= auto
+
 help: ## Show available targets
 	@grep -E '^[a-zA-Z_-]+:.*?##' $(MAKEFILE_LIST) | \
 	awk 'BEGIN {FS=":"; printf "Available targets:\n"} {printf "  %-20s %s\n", $$1, $$2}'
@@ -29,3 +31,8 @@ interrogate: ## Enforce complete Python docstring coverage
 
 lint: ## Run the docstring-coverage gate
 	$(MAKE) interrogate
+
+# `run` is offline only, so `prepare` fills a cold cache first.
+test: ## Run the unit tests
+	$(UV_GATE) prepare --group dev
+	$(UV_GATE) run --group dev -- pytest -n $(PYTEST_XDIST_WORKERS)

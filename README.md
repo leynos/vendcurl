@@ -116,16 +116,16 @@ vendcurl --json https://example.test/file.zip ./file.zip
 
 ## Development
 
-The unit tests are stdlib-only:
+Run the unit tests with pytest in parallel:
+
+```bash
+make test
+```
+
+The tests themselves are stdlib-only, so they also run without `uv`:
 
 ```bash
 PYTHONPATH=src python -m unittest discover -s tests
-```
-
-If you have `uv` available:
-
-```bash
-uv run python -m unittest discover -s tests
 ```
 
 `make lint` runs the docstring-coverage gate (interrogate over `scripts`, `src`
