@@ -46,6 +46,9 @@ include = [
   "/LICENSE",
 ]
 
+[dependency-groups]
+dev = ["pytest>=8", "pytest-xdist>=3.6"]
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "-q"
