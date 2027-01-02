@@ -52,3 +52,7 @@ dev = ["pytest>=8", "pytest-xdist>=3.6"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "-q"
+
+[tool.mutmut]
+source_paths = ["src/vendcurl/"]
+pytest_add_cli_args_test_selection = ["tests/"]
